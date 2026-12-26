@@ -121,35 +121,62 @@ Built using the **MERN Stack and Google Gemini AI**, CareerPilot AI makes career
 CareerPilot-AI/
 │
 ├── Backend/
-│   ├── controllers/
-│   ├── models/
-│   ├── routes/
-│   ├── middleware/
-│   ├── services/
-│   ├── config/
-│   ├── 
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middlewares/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   └── app.js
+│   │
+│   ├── .env
 │   ├── package.json
+│   ├── package-lock.json
 │   └── server.js
 │
 ├── Frontend/
 │   ├── public/
+│   │
 │   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── hooks/
-│   │   ├── services/
-│   │   ├── styles/
-│   │   └── App.jsx
+│   │   ├── features/
+│   │   │   ├── auth/
+│   │   │   │   ├── components/
+│   │   │   │   ├── hooks/
+│   │   │   │   ├── pages/
+│   │   │   │   ├── services/
+│   │   │   │   ├── auth.context.jsx
+│   │   │   │   └── auth.form.scss
+│   │   │   │
+│   │   │   └── interview/
+│   │   │       ├── hooks/
+│   │   │       ├── pages/
+│   │   │       ├── services/
+│   │   │       ├── style/
+│   │   │       └── interview.context.jsx
+│   │   │
+│   │   ├── style/
+│   │   ├── App.jsx
+│   │   ├── app.routes.jsx
+│   │   ├── main.jsx
+│   │   └── style.scss
+│   │
+│   ├── .gitignore
+│   ├── eslint.config.js
+│   ├── index.html
 │   ├── package.json
-│   └── index.html
+│   ├── package-lock.json
+│   └── vite.config.js
 │
-├── ss/
+├── Screenshots/
 │   ├── home-top.png
 │   ├── home-bottom.png
 │   ├── login.png
 │   ├── register.png
 │   ├── interview-report.png
 │   └── downloaded-resume.png
+│
+├── .gitignore
 │
 └── README.md
 ```
