@@ -3,62 +3,48 @@ import { AuthContext } from "../auth.context";
 import { login, register, logout, getMe } from "../services/auth.api";
 
 export const useAuth = () => {
-
     const context = useContext(AuthContext);
 
     const { user, setUser, loading, setLoading } = context;
 
-    // Login user
     const handleLogin = async (email, password) => {
         setLoading(true);
 
         try {
             const data = await login({ email, password });
 
-            if (!data?.user) {
-                return false;
-            }
+            if (!data?.user) return false;
 
             setUser(data.user);
             return true;
 
         } catch (error) {
-            console.error("Login failed:", error.response?.data || error.message);
+            console.error("Login failed:", error);
             return false;
-
         } finally {
             setLoading(false);
         }
     };
 
-    // Register new user
     const handleRegister = async (username, email, password) => {
         setLoading(true);
 
         try {
-            const data = await register({
-                username,
-                email,
-                password
-            });
+            const data = await register({ username, email, password });
 
-            if (!data?.user) {
-                return false;
-            }
+            if (!data?.user) return false;
 
             setUser(data.user);
             return true;
 
         } catch (error) {
-            console.error("Register failed:", error.response?.data || error.message);
+            console.error("Register failed:", error);
             return false;
-
         } finally {
             setLoading(false);
         }
     };
 
-    // Logout user
     const handleLogout = async () => {
         setLoading(true);
 
@@ -68,35 +54,22 @@ export const useAuth = () => {
             return true;
 
         } catch (error) {
-            console.error("Logout failed:", error.response?.data || error.message);
+            console.error("Logout failed:", error);
             return false;
-
         } finally {
             setLoading(false);
         }
     };
 
-    // Get currently logged-in user
     useEffect(() => {
-
         const getAndSetUser = async () => {
             try {
                 const data = await getMe();
-
                 setUser(data?.user || null);
 
             } catch (error) {
-
-                if (error.response?.status === 401) {
-                    // User is not logged in
-                    setUser(null);
-                } else {
-                    console.error(
-                        "Failed to get user info:",
-                        error.response?.data || error.message
-                    );
-                    setUser(null);
-                }
+                console.error("Get user failed:", error);
+                setUser(null);
 
             } finally {
                 setLoading(false);
@@ -104,7 +77,6 @@ export const useAuth = () => {
         };
 
         getAndSetUser();
-
     }, [setUser, setLoading]);
 
     return {

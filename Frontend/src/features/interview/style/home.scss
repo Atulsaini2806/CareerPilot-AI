@@ -1,6 +1,6 @@
-// ── Variables ──────────────────────────────────────────────
-
 @use "sass:color";
+
+// ── Variables ──────────────────────────────────────────────
 
 $bg-page: #0d1117;
 $bg-card: #161b22;
@@ -52,8 +52,10 @@ $font-stack: system-ui, -apple-system, BlinkMacSystemFont,
 // ── Page Header ────────────────────────────────────────────
 
 .page-header {
+    position: relative;
     text-align: center;
-    max-width: 650px;
+    max-width: 900px;
+    width: 100%;
 
     h1 {
         font-size: 2.25rem;
@@ -73,6 +75,42 @@ $font-stack: system-ui, -apple-system, BlinkMacSystemFont,
 
     .highlight {
         color: $accent;
+    }
+}
+
+
+// ── Logout Button ─────────────────────────────────────────
+
+.logout-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    padding: 0.65rem 1.25rem;
+
+    background: transparent;
+    color: $accent;
+
+    border: 1px solid $accent;
+    border-radius: 0.5rem;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-family: $font-stack;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    transition: all 0.25s ease;
+
+    &:hover {
+        background-color: $accent;
+        color: #fff;
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
     }
 }
 
@@ -608,6 +646,11 @@ $font-stack: system-ui, -apple-system, BlinkMacSystemFont,
         }
     }
 
+    .logout-btn {
+        position: static;
+        margin-top: 1rem;
+    }
+
     .interview-card__body {
         flex-direction: column;
     }
@@ -662,6 +705,11 @@ $font-stack: system-ui, -apple-system, BlinkMacSystemFont,
         p {
             font-size: 0.85rem;
         }
+    }
+
+    .logout-btn {
+        position: static;
+        margin-top: 1rem;
     }
 
     .panel {
